@@ -17,7 +17,7 @@
     --radius:12px; --wrap:1200px; --bar:0px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scrollbar-color:#c9c9c9 var(--bg);-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:88px;scrollbar-color:#c9c9c9 var(--bg);-webkit-text-size-adjust:100%}
   body{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;accent-color:var(--red);caret-color:var(--red);padding-bottom:var(--bar)}
   ::selection{background:var(--red);color:#fff}
   a{color:inherit;text-underline-offset:3px}
@@ -65,18 +65,19 @@
   .menu-btn svg{width:22px;height:22px}
 
   /* hero */
-  .hero{background:var(--red);color:#fff;padding:80px 0 0;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;left:-8%;bottom:-30%;width:62%;height:120%;background:rgba(255,255,255,.07);clip-path:polygon(0 100%,100% 100%,100% 30%,40% 0)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(28deg,transparent 49.8%,rgba(255,255,255,.2) 50%,transparent 50.2%);pointer-events:none}
-  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:7px 14px;font-size:14px;font-weight:500;margin-bottom:24px}
-  .badge i{width:8px;height:8px;border-radius:50%;background:#fff}
-  .hero h1{font-size:clamp(36px,5vw,60px);font-weight:700;margin-bottom:22px;max-width:20ch}
-  .hero h1 em{font-style:normal;white-space:nowrap;background:#fff;color:var(--red-d);padding:0 10px;border-radius:4px}
-  .hero p.lead{color:#fff;margin-bottom:32px;max-width:54ch}
+  .hero{background:var(--red);color:#fff;padding:64px 0 0;position:relative;overflow:hidden;isolation:isolate}
+  .hero-mark{position:absolute;z-index:0;right:-7%;top:28px;width:min(58vw,820px);height:auto;fill:var(--red-d);pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+  .hero h1{font-size:clamp(40px,5.4vw,78px);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-bottom:24px;max-width:13ch}
+  /* inline-block: плашка входит в высоту строки и не наезжает на строку выше */
+  .hero h1 em{font-style:normal;white-space:nowrap;display:inline-block;line-height:1.04;background:#fff;color:var(--red-d);padding:.02em .14em .05em;margin:.06em 0;border-radius:6px}
+  .hero p.lead{color:#fff;font-size:19px;margin-bottom:36px;max-width:50ch}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-  .slab-art{filter:drop-shadow(0 30px 40px rgba(80,0,0,.35))}
-  .facts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--ink);border-radius:var(--radius) var(--radius) 0 0;margin-top:64px}
+  .hero-cta .btn{min-height:56px;padding:14px 28px;font-size:17px}
+  .badge{display:flex;align-items:flex-start;gap:10px;margin-top:28px;font-size:15px;font-weight:500}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;margin-top:.5em}
+  .slab-art{position:relative;width:125%;max-width:none;margin:0 -22% 0 -3%;filter:drop-shadow(0 40px 48px rgba(60,0,0,.4))}
+  .facts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--ink);border-radius:var(--radius) var(--radius) 0 0;margin-top:52px}
   .fact{padding:26px 26px 28px}
   .fact+.fact{border-left:1px solid var(--line)}
   .fact b{display:block;font-size:28px;font-weight:700;color:var(--red-d);letter-spacing:-.01em;line-height:1.1;margin-bottom:6px}
@@ -84,7 +85,7 @@
   .fact-hl{background:var(--red-soft)}
 
   /* what is */
-  #basalt{background:var(--bg)}
+  #basalt{background:var(--paper)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
   .process{display:grid;gap:12px;margin-top:32px;counter-reset:step}
   .step{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
@@ -131,7 +132,36 @@
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s}
   .card:hover{box-shadow:0 14px 30px -14px rgba(0,0,0,.18)}
-  .card-top{padding:22px 22px 0}
+  /* срез плиты: шаг волокон берётся из плотности марки (--gap считает JS) */
+  .card-edge,.edge-sw{--gap:7px;--ang:-14deg;display:block;background:
+      repeating-linear-gradient(var(--ang),rgba(60,52,40,.75) 0 1.2px,transparent 1.2px var(--gap)),
+      repeating-linear-gradient(calc(var(--ang) + 22deg),rgba(110,100,84,.4) 0 1px,transparent 1px calc(var(--gap) * 1.8)),
+      linear-gradient(#b3a792,#958974);
+    background-position:0 0,0 0,0 0;transition:background-position .9s cubic-bezier(.16,1,.3,1)}
+  .card-edge{height:22px;border-bottom:1px solid #857a68}
+  .card:hover .card-edge,.card:focus-within .card-edge{background-position:9px 0,-6px 0,0 0}
+  .edge-sw{display:inline-block;width:44px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .edge-sw.lo{--gap:13px}.edge-sw.hi{--gap:3px}
+  .card-top{padding:20px 22px 0}
+  .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px 8px 16px;margin-bottom:14px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px "Inter Tight",Inter,sans-serif;cursor:pointer}
+  .chip svg{width:18px;height:18px;flex:none}
+  .chip:hover{background:var(--ink);color:#fff}
+  .card.fit{border-color:var(--red-d)}
+  .card.fit .cat{display:flex;align-items:center;gap:6px}
+  .card.fit .cat svg{width:16px;height:16px;flex:none}
+  /* «Чем отличаются марки» */
+  .cmp{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 14px;margin-bottom:20px}
+  .cmp-h{font-size:17px;font-weight:700;margin-bottom:10px}
+  .cmp-scroll{overflow-x:auto}
+  .cmp table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp th,.cmp td{padding:10px 14px 4px 0;text-align:left}
+  .cmp thead th{border-bottom:1px solid var(--line);padding-bottom:8px}
+  .cmp tbody{border-bottom:1px solid var(--line)}
+  .cmp tbody:last-child{border-bottom:0}
+  .cmp thead th{font-size:13.5px;font-weight:600;color:var(--muted);white-space:normal;vertical-align:bottom;line-height:1.3}
+  .cmp tbody th{font-weight:600}
+  .cmp-use td{padding:0 0 12px;color:var(--muted);font-size:14px;white-space:normal;line-height:1.45}
+  .cmp-use b{color:var(--ink);font-weight:600}
   .card .cat{font-size:13px;font-weight:600;color:var(--red-d)}
   .card h3,.card h4{font-size:21px;font-weight:700;margin:4px 0 10px}
   .card .app{color:var(--muted);font-size:15px;min-height:70px}
@@ -143,8 +173,8 @@
   .card details{padding:0 22px}
   .card summary{cursor:pointer;list-style:none;min-height:52px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between}
   .card summary::-webkit-details-marker{display:none}
-  .card summary::after{content:"+";font-size:20px;color:var(--red)}
-  .card details[open] summary::after{content:"–"}
+  .card summary::after{content:"+";font-size:22px;line-height:1;color:var(--red);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  .card details[open] summary::after{transform:rotate(45deg)}
   .card ul{padding-left:18px;color:var(--muted);font-size:14.5px;margin-bottom:12px}
   .card li{margin-bottom:4px}
   .card li::marker{color:var(--red)}
@@ -171,9 +201,8 @@
   .why-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
   .why{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:26px 0;border-top:1px solid var(--line)}
   .why svg{width:30px;height:30px;color:var(--red);grid-row:span 2;margin-top:2px}
-  .why h3{font-size:21px;font-weight:600}
+  .why h3{font-size:21px;font-weight:600;color:var(--ink)}
   .why p{color:var(--muted)}
-  .why-hl h3{color:var(--red-d)}
 
   /* business */
   .biz{background:var(--ink);color:#fff}
@@ -219,7 +248,7 @@
   form input,form select{font:500 16px "Inter Tight",Inter,sans-serif;min-height:48px;padding:12px 14px;border:1px solid #cfcfcf;border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
   form input:hover,form select:hover{border-color:#9a9a9a}
   form input:focus-visible,form select:focus-visible{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
-  form input[aria-invalid="true"]{border-color:var(--red-d);background:var(--red-soft)}
+  form input[aria-invalid="true"],form select[aria-invalid="true"]{border-color:var(--red-d);background:var(--red-soft)}
   .err{color:var(--red-d);font-size:13.5px;font-weight:600;min-height:0}
   form .btn{width:100%}
   form small{color:var(--muted);font-size:13.5px}
@@ -239,7 +268,9 @@
   @media (max-width:1240px){ .brand-txt{display:none} }
   @media (max-width:1060px){
     .hero-grid,.two,.biz-grid{grid-template-columns:1fr;gap:40px}
-    .slab-art{max-width:340px;margin:0 auto}
+    .slab-art{width:100%;max-width:420px;margin:0 auto}
+    .hero-mark{width:110vw;right:-40%;top:auto;bottom:120px}
+    .hero h1{max-width:16ch}
     .facts{grid-template-columns:repeat(2,1fr)}
     .fact:nth-child(3){border-left:0}
     .fact:nth-child(n+3){border-top:1px solid var(--line)}
@@ -250,13 +281,20 @@
     .menu-btn{display:grid;margin-left:auto}
   }
   @media (max-width:760px){
+    .cmp{padding:16px 14px 12px}
+    .cmp table{font-size:14px}
+    .cmp th,.cmp td{padding-right:8px}
+    .cmp-use td{padding-right:0}
+    .cmp tbody th{white-space:normal}
     :root{--bar:68px}
     section{padding:72px 0}
     .nav{gap:10px}
     .nav > .btn{display:none}
     .hero{padding-top:48px}
     .hero-grid{gap:28px}
-    .slab-art{max-width:240px}
+    .slab-art{max-width:280px}
+    .hero p.lead{font-size:17px}
+    .hero-cta .btn{flex:1 1 100%}
     .facts{margin-top:40px}
     .fact{padding:18px}
     .fact b{font-size:22px}
@@ -265,14 +303,12 @@
     .prop:nth-child(2){border-top:1px solid var(--line);padding-top:22px}
     .mk:nth-child(2){border-top:1px solid var(--line)}
     .mk:nth-child(even){border-left:0}
-    .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 14px;padding:0 24px 4px;scrollbar-width:none}
-    .tab{flex:none}
+    .tabs{gap:6px}
+    .tab{padding:8px 12px;font-size:14px}
     form{padding:22px}
     .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(0,0,0,.2);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
-    .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg)}
+    .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:8px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
     .mbar a svg{width:22px;height:22px;color:var(--red)}
-    .mbar a:first-child{background:var(--red);color:#fff}
-    .mbar a:first-child svg{color:#fff}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -326,17 +362,17 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="THERMO PLUS — на главную">
+    <a class="brand" href="#top" data-i18n-aria="homeLbl" aria-label="THERMO PLUS — на главную">
       <svg class="logo" viewBox="0 0 156 41" aria-hidden="true"><use href="#tp-logo"/></svg>
-      <span class="brand-txt"><span class="placeholder" data-i18n="company">[НАЗВАНИЕ КОМПАНИИ]</span></span>
+      <span class="brand-txt"><span data-i18n="company">АКФА БИЛД ЛТД</span></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="menuLbl" aria-label="Меню">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <nav class="menu" id="menu" data-i18n-aria="navLbl" aria-label="Разделы страницы">
-      <a href="#basalt" data-i18n="nav1">О материале</a>
       <a href="#areas" data-i18n="nav2">Применение</a>
       <a href="#catalog" data-i18n="nav3">Каталог</a>
+      <a href="#basalt" data-i18n="nav1">О материале</a>
       <a href="#business" data-i18n="nav4">Опт</a>
       <a href="#faq" data-i18n="nav5">Вопросы</a>
     </nav>
@@ -350,19 +386,20 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <svg class="hero-mark" viewBox="0 0 46 35" aria-hidden="true"><path d="M23.79 18.68 45.88 34.44V15.82L23.79.06Z"/><path d="M22.09 18.68 0 34.44V15.82L22.09.06Z"/></svg>
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="badge"><i></i><span data-i18n="heroBadge">Официальный дилер в Кыргызстане · склад в Оше</span></div>
         <h1 data-i18n="heroTitle">Базальтовый утеплитель <em>THERMO PLUS</em> для фасада, кровли и пола</h1>
         <p class="lead" data-i18n="heroLead">Негорючие плиты из каменной ваты для тепло- и звукоизоляции домов, коммерческих и промышленных объектов. Подберём марку под вашу конструкцию и рассчитаем объём.</p>
         <div class="hero-cta">
           <a class="btn btn-white" href="#contact" data-i18n="heroCta1">Получить расчёт и цену</a>
           <a class="btn btn-ghost" href="#areas" data-i18n="heroCta2">Подобрать марку</a>
         </div>
+        <p class="badge"><i></i><span data-i18n="heroBadge">Официальный дилер THERMO PLUS в Кыргызстане</span></p>
       </div>
       <!-- иллюстрация: стопка плит -->
-      <svg class="slab-art" viewBox="0 0 420 360" aria-hidden="true">
+      <svg class="slab-art" viewBox="0 0 480 320" aria-hidden="true">
         <defs>
           <pattern id="fib" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
             <path d="M0 5 H10" stroke="#7d7466" stroke-width="1.1" opacity=".55"/>
@@ -371,26 +408,42 @@
           <linearGradient id="slabTop" x1="0" x2="1"><stop offset="0" stop-color="#d9cfbf"/><stop offset="1" stop-color="#c3b7a3"/></linearGradient>
           <linearGradient id="side" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9b8f7b"/><stop offset="1" stop-color="#857a68"/></linearGradient>
         </defs>
+        <!-- три плиты сверху вниз: 50, 100, 150 мм. Длинная грань (1200) вдвое длиннее короткой (600);
+             высота торца пропорциональна толщине (20/40/60) -->
         <g>
-          <polygon points="40,250 230,310 390,250 200,190" fill="url(#slabTop)"/>
-          <polygon points="40,250 230,310 230,345 40,285" fill="url(#side)"/>
-          <polygon points="40,250 230,310 230,345 40,285" fill="url(#fib)"/>
-          <polygon points="230,310 390,250 390,285 230,345" fill="#766c5c"/>
-          <polygon points="230,310 390,250 390,285 230,345" fill="url(#fib)"/>
-          <polygon points="40,185 230,245 390,185 200,125" fill="url(#slabTop)"/>
-          <polygon points="40,185 230,245 230,280 40,220" fill="url(#side)"/>
-          <polygon points="40,185 230,245 230,280 40,220" fill="url(#fib)"/>
-          <polygon points="230,245 390,185 390,220 230,280" fill="#766c5c"/>
-          <polygon points="230,245 390,185 390,220 230,280" fill="url(#fib)"/>
-          <polygon points="40,120 230,180 390,120 200,60" fill="url(#slabTop)"/>
-          <polygon points="40,120 230,180 390,120 200,60" fill="url(#fib)" opacity=".35"/>
-          <polygon points="40,120 230,180 230,215 40,155" fill="url(#side)"/>
-          <polygon points="40,120 230,180 230,215 40,155" fill="url(#fib)"/>
-          <polygon points="230,180 390,120 390,155 230,215" fill="#766c5c"/>
-          <polygon points="230,180 390,120 390,155 230,215" fill="url(#fib)"/>
-          <g fill="#2B2A29" font-family="Inter Tight,Inter,sans-serif" font-size="14" font-weight="700">
-            <text x="92" y="306" transform="rotate(17 92 306)">1200 мм</text>
-            <text x="300" y="314" transform="rotate(-21 300 314)">600 мм</text>
+          <!-- 150 мм -->
+          <polygon points="30,167 272,243 391,198 149,122" fill="url(#slabTop)"/>
+          <polygon points="30,167 272,243 272,303 30,227" fill="url(#side)"/>
+          <polygon points="30,167 272,243 272,303 30,227" fill="url(#fib)"/>
+          <polygon points="272,243 391,198 391,258 272,303" fill="#766c5c"/>
+          <polygon points="272,243 391,198 391,258 272,303" fill="url(#fib)"/>
+          <!-- 100 мм -->
+          <polygon points="30,103 272,179 391,134 149,58" fill="url(#slabTop)"/>
+          <polygon points="30,103 272,179 272,219 30,143" fill="url(#side)"/>
+          <polygon points="30,103 272,179 272,219 30,143" fill="url(#fib)"/>
+          <polygon points="272,179 391,134 391,174 272,219" fill="#766c5c"/>
+          <polygon points="272,179 391,134 391,174 272,219" fill="url(#fib)"/>
+          <!-- 50 мм -->
+          <polygon points="30,59 272,135 391,90 149,14" fill="url(#slabTop)"/>
+          <polygon points="30,59 272,135 391,90 149,14" fill="url(#fib)" opacity=".35"/>
+          <polygon points="30,59 272,135 272,155 30,79" fill="url(#side)"/>
+          <polygon points="30,59 272,135 272,155 30,79" fill="url(#fib)"/>
+          <polygon points="272,135 391,90 391,110 272,155" fill="#766c5c"/>
+          <polygon points="272,135 391,90 391,110 272,155" fill="url(#fib)"/>
+          <g fill="#2B2A29" font-family="Inter Tight,Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+            <text x="151" y="257" transform="rotate(17.4 151 257)">1200 мм</text>
+            <text x="331" y="273" transform="rotate(-20.7 331 273)">600 мм</text>
+          </g>
+          <!-- толщины: скобка у правого торца каждой плиты -->
+          <g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M399 90v20M395 90h8M395 110h8"/>
+            <path d="M399 134v40M395 134h8M395 174h8"/>
+            <path d="M399 198v60M395 198h8M395 258h8"/>
+          </g>
+          <g fill="#fff" font-family="Inter Tight,Inter,sans-serif" font-size="17" font-weight="700">
+            <text x="410" y="106">50 мм</text>
+            <text x="410" y="160">100 мм</text>
+            <text x="410" y="234">150 мм</text>
           </g>
         </g>
       </svg>
@@ -402,6 +455,69 @@
       <div class="fact"><b class="num">19</b><span data-i18n="f3">марок: фасад, вент-фасад, кровля, пол, перегородки</span></div>
       <div class="fact"><b data-i18n="f4b">Склад в Оше</b><span data-i18n="f4">наличие марок и толщин подскажет консультант</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ПРИМЕНЕНИЕ -->
+<section class="areas" id="areas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="a_title">Что вы утепляете?</h2>
+      <p class="lead" data-i18n="a_lead">Выберите конструкцию — покажем марки, которые для неё предназначены.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div>
+        <h3 data-i18n="ar1t">Фасад под штукатурку</h3>
+        <p data-i18n="ar1d">Основной утепляющий слой в штукатурных фасадных системах, лоджии и балконы, противопожарные рассечки и обрамление проёмов.</p>
+        <a href="#catalog" data-cat="facade" data-i18n="ar1m">Марки для фасада →</a>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V3M8 21V3"/><rect x="11" y="4" width="9" height="6"/><rect x="11" y="13" width="9" height="6"/></svg></div>
+        <h3 data-i18n="ar2t">Вентилируемый фасад</h3>
+        <p data-i18n="ar2d">Навесные фасады с воздушным зазором и трёхслойные стены: тепло внутри зимой, защита от перегрева летом, снижение уличного шума.</p>
+        <a href="#catalog" data-cat="vent" data-i18n="ar2m">Марки для вент-фасада →</a>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h20M4 12v8h16v-8"/><path d="M4 16h16"/></svg></div>
+        <h3 data-i18n="ar3t">Плоская кровля</h3>
+        <p data-i18n="ar3d">Нижний и верхний слои многослойного утепления плоских кровель в гражданском и промышленном строительстве.</p>
+        <a href="#catalog" data-cat="roof" data-i18n="ar3m">Марки для кровли →</a>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18M3 20h18"/><path d="M6 17v-3h12v3"/><path d="M8 11c0-2 2-2 2-4M12 11c0-2 2-2 2-4M16 11c0-2 2-2 2-4"/></svg></div>
+        <h3 data-i18n="ar4t">Полы</h3>
+        <p data-i18n="ar4d">Плавающие полы под бетон и цементную стяжку, в том числе тёплые полы и полы с повышенными нагрузками.</p>
+        <a href="#catalog" data-cat="floor" data-i18n="ar4m">Марки для пола →</a>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3 data-i18n="ar5t">Мансарда, чердак, скатная крыша</h3>
+        <p data-i18n="ar5d">Утепление между и под стропилами, чердачные перекрытия. Мансарду можно использовать круглый год, а на скатах меньше образуется наледь.</p>
+        <a href="#catalog" data-cat="universal" data-use="mansard" data-i18n="ar5m">Марки для мансарды →</a>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h9"/></svg></div>
+        <h3 data-i18n="ar6t">Перегородки и каркасные стены</h3>
+        <p data-i18n="ar6d">Ненагружаемая тепло- и звукоизоляция перегородок, перекрытий, каркасных стен под сайдинг и колодезной кладки.</p>
+        <a href="#catalog" data-cat="universal" data-use="walls" data-i18n="ar6m">Марки для стен и перегородок →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="c_title">19 марок THERMO PLUS</h2>
+      <p class="lead" data-i18n="c_lead">Все плиты — 1200 × 600 мм, толщина 50–150 мм, класс горючести НГ. Отличаются плотностью и прочностью — от лёгких плит для перегородок до жёстких плит для кровли и нагруженных полов.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" data-i18n-aria="tabsLbl" aria-label="Категория"></div>
+    <p class="cat-desc" id="catDesc" aria-live="polite"></p>
+    <p class="legend" data-i18n="legend"><span><b>Плотность</b>, кг/м³ — масса плиты</span><span><b>λ10</b>, Вт/м·К — теплопроводность: чем меньше, тем теплее</span><span><b>Сжатие</b>, кПа — прочность: чем больше, тем большую нагрузку держит плита</span><span><i class="edge-sw lo" aria-hidden="true"></i><i class="edge-sw hi" aria-hidden="true"></i>Полоса над маркой — срез плиты: чем гуще волокна, тем выше плотность</span></p>
+    <div id="cards"></div>
+    <p class="note" data-i18n="c_note">Технические характеристики приведены по данным производителя (thermoplus.uz). Наличие конкретной марки и толщины уточняйте у консультанта.</p>
   </div>
 </section>
 
@@ -444,69 +560,6 @@
         <b data-i18n="pr6t">Долговечность</b><p data-i18n="pr6d">Сохраняет характеристики на протяжении десятилетий. Удобный формат плит — простой и быстрый монтаж.</p>
       </li>
     </ul>
-  </div>
-</section>
-
-<!-- ПРИМЕНЕНИЕ -->
-<section class="areas" id="areas">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 data-i18n="a_title">Что вы утепляете?</h2>
-      <p class="lead" data-i18n="a_lead">Выберите конструкцию — покажем марки, которые для неё предназначены.</p>
-    </div>
-    <div class="area-grid">
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div>
-        <h3 data-i18n="ar1t">Фасад под штукатурку</h3>
-        <p data-i18n="ar1d">Основной утепляющий слой в штукатурных фасадных системах, лоджии и балконы, противопожарные рассечки и обрамление проёмов.</p>
-        <a href="#catalog" data-cat="facade" data-i18n="ar1m">Марки для фасада →</a>
-      </div>
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V3M8 21V3"/><rect x="11" y="4" width="9" height="6"/><rect x="11" y="13" width="9" height="6"/></svg></div>
-        <h3 data-i18n="ar2t">Вентилируемый фасад</h3>
-        <p data-i18n="ar2d">Навесные фасады с воздушным зазором и трёхслойные стены: тепло внутри зимой, защита от перегрева летом, снижение уличного шума.</p>
-        <a href="#catalog" data-cat="vent" data-i18n="ar2m">Марки для вент-фасада →</a>
-      </div>
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h20M4 12v8h16v-8"/><path d="M4 16h16"/></svg></div>
-        <h3 data-i18n="ar3t">Плоская кровля</h3>
-        <p data-i18n="ar3d">Нижний и верхний слои многослойного утепления плоских кровель в гражданском и промышленном строительстве.</p>
-        <a href="#catalog" data-cat="roof" data-i18n="ar3m">Марки для кровли →</a>
-      </div>
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18M3 20h18"/><path d="M6 17v-3h12v3"/><path d="M8 11c0-2 2-2 2-4M12 11c0-2 2-2 2-4M16 11c0-2 2-2 2-4"/></svg></div>
-        <h3 data-i18n="ar4t">Полы</h3>
-        <p data-i18n="ar4d">Плавающие полы под бетон и цементную стяжку, в том числе тёплые полы и полы с повышенными нагрузками.</p>
-        <a href="#catalog" data-cat="floor" data-i18n="ar4m">Марки для пола →</a>
-      </div>
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
-        <h3 data-i18n="ar5t">Мансарда, чердак, скатная крыша</h3>
-        <p data-i18n="ar5d">Утепление между и под стропилами, чердачные перекрытия. Мансарду можно использовать круглый год, а на скатах меньше образуется наледь.</p>
-        <a href="#catalog" data-cat="universal" data-i18n="ar5m">Марки для мансарды →</a>
-      </div>
-      <div class="area">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h9"/></svg></div>
-        <h3 data-i18n="ar6t">Перегородки и каркасные стены</h3>
-        <p data-i18n="ar6d">Ненагружаемая тепло- и звукоизоляция перегородок, перекрытий, каркасных стен под сайдинг и колодезной кладки.</p>
-        <a href="#catalog" data-cat="universal" data-i18n="ar6m">Марки для стен и перегородок →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- КАТАЛОГ -->
-<section id="catalog">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 data-i18n="c_title">19 марок THERMO PLUS</h2>
-      <p class="lead" data-i18n="c_lead">Все плиты — 1200 × 600 мм, толщина 50–100 мм, класс горючести НГ. Отличаются плотностью и прочностью — от лёгких плит для перегородок до жёстких плит для кровли и нагруженных полов.</p>
-    </div>
-    <div class="tabs" id="tabs" role="group" data-i18n-aria="tabsLbl" aria-label="Категория"></div>
-    <p class="cat-desc" id="catDesc" aria-live="polite"></p>
-    <p class="legend" data-i18n="legend"><span><b>Плотность</b>, кг/м³ — масса плиты</span><span><b>λ10</b>, Вт/м·К — теплопроводность: чем меньше, тем теплее</span><span><b>Сжатие</b>, кПа — прочность: чем больше, тем большую нагрузку держит плита</span></p>
-    <div id="cards"></div>
-    <p class="note" data-i18n="c_note">Технические характеристики приведены по данным производителя (thermoplus.uz). Наличие конкретной марки и толщины уточняйте у консультанта.</p>
   </div>
 </section>
 
@@ -584,13 +637,13 @@
       <h2 data-i18n="k_title">Получите расчёт и цену</h2>
       <p class="lead" data-i18n="k_lead">Свяжитесь удобным способом или оставьте заявку — консультант подберёт марку, рассчитает объём и сообщит наличие на складе.</p>
       <div class="channels">
-        <a class="btn js-phone" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="ch1">Позвонить</span><small class="js-phone-txt placeholder">[ВАШ ТЕЛЕФОН]</small></a>
+        <a class="btn js-phone" href="#"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="ch1">Позвонить</span><small class="js-phone-txt">+996 551 900 279</small></a>
         <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span><small data-i18n="ch2">написать</small></a>
         <a class="btn js-tg" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Telegram</span><small data-i18n="ch2">написать</small></a>
       </div>
       <div class="cmeta">
-        <div><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-i18n="addrLbl">Склад:</span> <span class="placeholder" data-i18n="addr">г. Ош, [АДРЕС СКЛАДА]</span></span></div>
-        <div><svg aria-hidden="true"><use href="#i-clock"/></svg><span class="placeholder" data-i18n="hours">[ЧАСЫ РАБОТЫ]</span></div>
+        <div><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-i18n="addrLbl">Склад:</span> <span data-i18n="addr">г. Ош, ул. Касымбекова, 41</span></span></div>
+        <div><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="hours">Ежедневно 9:00–17:00, пятница — выходной</span></div>
         <div><svg aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="delivLine">Бесплатная доставка по г. Ош от 50 пачек</span></div>
       </div>
     </div>
@@ -600,14 +653,14 @@
         <label><span data-i18n="fm_name">Ваше имя</span><input name="name" required autocomplete="name" aria-describedby="err-name"><span class="err" id="err-name"></span></label>
         <label><span data-i18n="fm_phone">Телефон</span><input name="phone" type="tel" required value="+996 " autocomplete="tel" inputmode="tel" aria-describedby="err-phone"><span class="err" id="err-phone"></span></label>
       </div>
-      <label><span data-i18n="fm_obj">Что утепляете</span><select name="obj" id="objSelect"></select></label>
+      <label><span data-i18n="fm_obj">Что утепляете</span><select name="obj" id="objSelect" required aria-describedby="err-obj"></select><span class="err" id="err-obj"></span></label>
       <div class="row2">
-        <label><span><span data-i18n="fm_qty">Объём</span> <i data-i18n="fm_qtyHint">— м² или пачки, если знаете</i></span><input name="qty"></label>
+        <label><span><span data-i18n="fm_qty">Объём</span> <i data-i18n="fm_qtyHint">— м² или пачки</i></span><input name="qty"></label>
         <label><span><span data-i18n="fm_co">Компания</span> <i data-i18n="fm_opt">— если есть</i></span><input name="company" autocomplete="organization"></label>
       </div>
       <label><span data-i18n="fm_how">Как с вами связаться</span><select name="how" id="howSelect"></select></label>
-      <button class="btn btn-red" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fm_btn">Отправить заявку</span></button>
-      <small data-i18n="fm_note">Заявка откроется в WhatsApp с готовым текстом — останется нажать «Отправить». Консультант свяжется выбранным вами способом.</small>
+      <button class="btn btn-red" type="submit" id="formBtn"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Отправить заявку</span></button>
+      <small id="formNote">Заявка уйдёт через WhatsApp с готовым текстом — нажмите там «Отправить», и консультант перезвонит вам.</small>
       <div class="status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -617,7 +670,7 @@
 <footer>
   <div class="wrap">
     <svg class="logo logo-white" viewBox="0 0 156 41" role="img" aria-label="THERMO PLUS"><use href="#tp-logo"/></svg>
-    <span>© <span id="yr"></span> <span class="placeholder" data-i18n="company">[НАЗВАНИЕ КОМПАНИИ]</span> — <span data-i18n="ftDealer">официальный дилер THERMO PLUS в Кыргызстане</span></span>
+    <span>© <span id="yr"></span> <span data-i18n="company">АКФА БИЛД ЛТД</span> — <span data-i18n="ftDealer">официальный дилер THERMO PLUS в Кыргызстане</span></span>
     <span><span data-i18n="ftSrc">Характеристики продукции — по данным производителя:</span> <a href="https://thermoplus.uz/" target="_blank" rel="noopener">thermoplus.uz</a></span>
   </div>
 </footer>
@@ -631,9 +684,9 @@
 <script>
 /* ===== ЗАМЕНИТЕ НА СВОИ КОНТАКТЫ ===== */
 const CONTACT = {
-  phone: '+996 000 000 000',   // как показывать на сайте
-  wa:    '996000000000',       // номер WhatsApp: только цифры, с кодом страны
-  tg:    'username'            // Telegram без @
+  phone: '+996 551 900 279',   // как показывать на сайте
+  wa:    '996551900279',       // номер WhatsApp: только цифры, с кодом страны
+  tg:    '+996551900279'       // Telegram: username без @ или номер с «+»
 };
 
 /* ===== Данные продукции (по thermoplus.uz) =====
@@ -654,19 +707,19 @@ const P = [
   ru:['Основной слой в штукатурных фасадных системах','Фасады с финишной облицовкой штучными элементами, например керамической плиткой','Рассечки и обрамление проёмов при утеплении фасада пенополистиролом'],
   ky:['Шыбалуучу фасад системаларында негизги катмар','Сырты даана элементтер, мисалы керамикалык плитка менен капталган фасаддар','Фасад пенополистирол менен жылуулалганда ойдуңдарды кооздоо жана бөлгүчтөр']},
 
- {id:'Thermo Roof L',cat:'roof',d:'100 (±10)',l:['0,036','0,037','0,039','0,041'],c:40,n:450,w:'1',
+ {id:'Thermo Roof L',cat:'roof',layer:'lo',d:'100 (±10)',l:['0,036','0,037','0,039','0,041'],c:40,n:450,w:'1',
   ru:['Нижний слой двух- или трёхслойного утепления плоской кровли','Рекомендуется в комбинации с Thermo Roof Standart, Thermo Roof U, Thermo Roof U Prof'],
   ky:['Жалпак чатырды эки же үч катмар жылуулоодо ылдыйкы катмар','Thermo Roof Standart, Thermo Roof U, Thermo Roof U Prof менен бирге колдонуу сунушталат']},
- {id:'Thermo Roof L Prof',cat:'roof',d:'120 (±12)',l:['0,036','0,037','0,039','0,041'],c:45,n:500,w:'1',
+ {id:'Thermo Roof L Prof',cat:'roof',layer:'lo',d:'120 (±12)',l:['0,036','0,037','0,039','0,041'],c:45,n:500,w:'1',
   ru:['Нижний слой двух- или трёхслойного утепления плоской кровли','Рекомендуется в комбинации с Thermo Roof Standart, Thermo Roof U, Thermo Roof U Prof'],
   ky:['Жалпак чатырды эки же үч катмар жылуулоодо ылдыйкы катмар','Thermo Roof Standart, Thermo Roof U, Thermo Roof U Prof менен бирге колдонуу сунушталат']},
- {id:'Thermo Roof Standart',cat:'roof',d:'140 (±14)',l:['0,038','0,039','0,040','0,041'],c:60,n:600,w:'1',
+ {id:'Thermo Roof Standart',cat:'roof',layer:'hi',d:'140 (±14)',l:['0,038','0,039','0,040','0,041'],c:60,n:600,w:'1',
   ru:['Верхний тепло- и звукоизоляционный слой при многослойном утеплении плоских кровель','Гражданское и промышленное строительство'],
   ky:['Жалпак чатырларды көп катмар жылуулоодо үстүңкү жылуулук жана үн изоляциялоочу катмар','Жарандык жана өнөр жай курулушу']},
- {id:'Thermo Roof U',cat:'roof',d:'170 (±17)',l:['0,038','0,040','0,042','0,043'],c:70,n:700,w:'1',
+ {id:'Thermo Roof U',cat:'roof',layer:'hi',d:'170 (±17)',l:['0,038','0,040','0,042','0,043'],c:70,n:700,w:'1',
   ru:['Верхний тепло- и звукоизоляционный слой при многослойном утеплении плоских кровель','Гражданское и промышленное строительство'],
   ky:['Жалпак чатырларды көп катмар жылуулоодо үстүңкү жылуулук жана үн изоляциялоочу катмар','Жарандык жана өнөр жай курулушу']},
- {id:'Thermo Roof U Prof',cat:'roof',d:'190 (±19)',l:['0,037','0,037','0,040','0,041'],c:45,n:500,w:'1',
+ {id:'Thermo Roof U Prof',cat:'roof',layer:'hi',d:'190 (±19)',l:['0,037','0,037','0,040','0,041'],c:45,n:500,w:'1',
   ru:['Верхний тепло- и звукоизоляционный слой при многослойном утеплении плоских кровель','Гражданское и промышленное строительство'],
   ky:['Жалпак чатырларды көп катмар жылуулоодо үстүңкү жылуулук жана үн изоляциялоочу катмар','Жарандык жана өнөр жай курулушу']},
 
@@ -690,16 +743,16 @@ const P = [
   ru:['Основной слой в штукатурных фасадных системах малоэтажных зданий высотой не более 10 м','Лоджии, балконы, участки стен у лестничных маршей многоэтажных зданий','Рассечки и обрамление проёмов при утеплении фасада пенополистиролом'],
   ky:['Бийиктиги 10 м ашпаган аз кабаттуу имараттардын шыбалуучу фасад системаларында негизги катмар','Көп кабаттуу үйлөрдүн лоджиялары, балкондору, тепкич аянтчаларынын дубалдары','Фасад пенополистирол менен жылуулалганда ойдуңдарды кооздоо жана бөлгүчтөр']},
 
- {id:'Thermo Lite',cat:'universal',d:'30 (−3/+5)',l:['0,034','0,036','0,054','0,116'],w:'1,5',
+ {id:'Thermo Lite',cat:'universal',fit:['mansard','walls'],d:'30 (−3/+5)',l:['0,034','0,036','0,054','0,116'],w:'1,5',
   ru:['Ненагружаемая изоляция: лёгкие покрытия, перегородки, полы, перекрытия над подпольем, мансарды, чердачные перекрытия','Первый (внутренний) слой в двухслойных вент-фасадах','Средний слой в слоистой и колодезной кладке','Каркасные наружные стены, в том числе под сайдинг'],
   ky:['Жүктөлбөгөн изоляция: жеңил жабуулар, тосмолор, полдор, жер астындагы жабуулар, мансардалар, чердак жабуулары','Эки катмарлуу вент-фасаддарда биринчи (ички) катмар','Катмарлуу жана кудук кыналышындагы ортоңку катмар','Каркастуу сырткы дубалдар, анын ичинде сайдинг астына']},
- {id:'Thermo Accoustic',cat:'universal',d:'40 (−3/+5)',l:['0,035','0,036','0,038','0,039'],w:'1',
+ {id:'Thermo Accoustic',cat:'universal',fit:['mansard','walls'],d:'40 (−3/+5)',l:['0,035','0,036','0,038','0,039'],w:'1',
   ru:['Ненагружаемая тепло- и звукоизоляция: перегородки, полы, мансарды, чердачные перекрытия','Скатные кровли — утеплитель под стропилами или между ними с ветро-гидрозащитными мембранами','Нижний (внутренний) слой в вент-фасадах'],
   ky:['Жүктөлбөгөн жылуулук жана үн изоляциясы: тосмолор, полдор, мансардалар, чердак жабуулары','Жантайма чатырлар — шамал-гидрокоргоочу мембраналар менен стропилалардын астында же ортосунда','Вент-фасаддарда ылдыйкы (ички) катмар']},
- {id:'Thermo Universal',cat:'universal',d:'50 (±5)',l:['0,035','0,036','0,038','0,039'],w:'1',
+ {id:'Thermo Universal',cat:'universal',fit:['walls'],d:'50 (±5)',l:['0,035','0,036','0,038','0,039'],w:'1',
   ru:['Трёхслойные стены из мелкоштучных стеновых изделий','Наружные стены зданий с облицовкой сайдингом'],
   ky:['Майда даана дубал буюмдарынан турган үч катмарлуу дубалдар','Сайдинг менен капталган имараттардын сырткы дубалдары']},
- {id:'Thermo Standart',cat:'universal',d:'60 (±6)',l:['0,035','0,036','0,039','0,040'],w:'1',
+ {id:'Thermo Standart',cat:'universal',fit:['mansard','walls'],d:'60 (±6)',l:['0,035','0,036','0,039','0,040'],w:'1',
   ru:['Ненагружаемая тепло- и звукоизоляция: перегородки, полы, мансарды, чердачные перекрытия','Скатные кровли — утеплитель под стропилами или между ними с ветро-гидрозащитными мембранами','Нижний (внутренний) слой в вент-фасадах'],
   ky:['Жүктөлбөгөн жылуулук жана үн изоляциясы: тосмолор, полдор, мансардалар, чердак жабуулары','Жантайма чатырлар — шамал-гидрокоргоочу мембраналар менен стропилалардын астында же ортосунда','Вент-фасаддарда ылдыйкы (ички) катмар']}
 ];
@@ -729,8 +782,16 @@ const L = {
       s_dens:'Плотность, кг/м³',s_l10:'Теплопроводность λ10, Вт/м·К',s_l25:'Теплопроводность λ25, Вт/м·К',s_lD:'Теплопроводность λD, Вт/м·К',s_lA:'Теплопроводность λА, Вт/м·К',s_lB:'Теплопроводность λБ, Вт/м·К',
       s_c:'Прочность на сжатие при 10% деформации, кПа',s_t:'Прочность на растяжение параллельно лицевым поверхностям, кПа',s_n:'Сосредоточенная нагрузка, Н',s_w:'Кратковременное водопоглощение, кг/м²',s_fire:'Степень горючести',s_size:'Размер, мм',s_th:'Толщина, мм',
       waHello:'Здравствуйте! Хочу узнать цену и наличие',
+      cmpTitle:'Чем отличаются марки',cmpMark:'Марка',cmpDens:'Плотность, кг/м³',cmpLam:'λ10, Вт/м·К',cmpComp:'Сжатие, кПа',cmpLoad:'Нагрузка, Н',cmpLayer:'Слой в кровле',layerLo:'Нижний слой',layerHi:'Верхний слой',
+      cmpNote:['Лучшее значение в столбце выделено','чем меньше λ10, тем теплее','чем больше сжатие и нагрузка, тем прочнее плита'],
+      fitTag:{mansard:'Для мансарды и скатной крыши',walls:'Для перегородок и каркасных стен'},
+      useChip:{mansard:'Мансарда, чердак, скатная крыша',walls:'Перегородки и каркасные стены'},useClear:'Сбросить фильтр и показать все марки категории',
+      useDesc:{mansard:'Для мансарды, чердака и скатной крыши производитель указывает Thermo Lite, Thermo Accoustic и Thermo Standart — они отмечены галочкой.',walls:'Для перегородок, каркасных и трёхслойных стен по назначению подходят все четыре лёгкие марки.'},
+      objPick:'Выберите…',eObj:'Выберите, что утепляете — так консультант сразу подберёт марку. Если не уверены, выберите «Другое / не знаю».',
+      btnBy:['Отправить заявку','Отправить в WhatsApp','Скопировать и открыть Telegram'],
+      noteBy:['Заявка уйдёт через WhatsApp с готовым текстом — нажмите там «Отправить», и консультант перезвонит вам.','Откроется WhatsApp с готовым текстом заявки — останется нажать «Отправить».','Текст заявки скопируется, и откроется Telegram — вставьте текст в чат и отправьте.'],
       objOpts:['Фасад под штукатурку','Вентилируемый фасад','Плоская кровля','Пол','Мансарда / скатная крыша','Перегородки / каркасные стены','Закупка для магазина / опт','Другое / не знаю'],
-      howOpts:['Позвонить мне','Написать в WhatsApp','Написать в Telegram'],
+      howOpts:['Перезвоните мне (заявка через WhatsApp)','Написать в WhatsApp','Написать в Telegram'],
       waLead:'Заявка на расчёт утеплителя THERMO PLUS',waName:'Имя',waPhone:'Телефон',waObj:'Что утепляю',waQty:'Объём',waCo:'Компания',waHow:'Как связаться',
       bizMsg:'Здравствуйте! Интересуют оптовые / дилерские условия на утеплитель THERMO PLUS.',
       eName:'Укажите имя, чтобы консультант знал, как к вам обращаться.',ePhone:'Введите номер полностью, например +996 555 123 456.',
@@ -741,8 +802,16 @@ const L = {
       s_dens:'Тыгыздык, кг/м³',s_l10:'Жылуулук өткөрүмдүүлүк λ10, Вт/м·К',s_l25:'Жылуулук өткөрүмдүүлүк λ25, Вт/м·К',s_lD:'Жылуулук өткөрүмдүүлүк λD, Вт/м·К',s_lA:'Жылуулук өткөрүмдүүлүк λА, Вт/м·К',s_lB:'Жылуулук өткөрүмдүүлүк λБ, Вт/м·К',
       s_c:'10% деформациядагы кысылууга бекемдик, кПа',s_t:'Бетине параллель созулууга бекемдик, кПа',s_n:'Топтолгон жүктөм, Н',s_w:'Кыска мөөнөттүү суу сиңирүү, кг/м²',s_fire:'Күйүү даражасы',s_size:'Өлчөмү, мм',s_th:'Калыңдыгы, мм',
       waHello:'Саламатсызбы! Баасын жана бар-жогун билгим келет',
+      cmpTitle:'Маркалардын айырмасы',cmpMark:'Марка',cmpDens:'Тыгыздык, кг/м³',cmpLam:'λ10, Вт/м·К',cmpComp:'Кысылуу, кПа',cmpLoad:'Жүктөм, Н',cmpLayer:'Чатырдагы катмар',layerLo:'Ылдыйкы катмар',layerHi:'Үстүңкү катмар',
+      cmpNote:['Тилкедеги эң жакшы маани белгиленген','λ10 канчалык аз болсо, ошончолук жылуу','кысылуу жана жүктөм канчалык көп болсо, плита ошончолук бекем'],
+      fitTag:{mansard:'Мансарда жана жантайма чатыр үчүн',walls:'Тосмолор жана каркастуу дубалдар үчүн'},
+      useChip:{mansard:'Мансарда, чердак, жантайма чатыр',walls:'Тосмолор жана каркастуу дубалдар'},useClear:'Чыпканы алып салып, категориянын бардык маркаларын көрсөтүү',
+      useDesc:{mansard:'Мансарда, чердак жана жантайма чатыр үчүн өндүрүүчү Thermo Lite, Thermo Accoustic жана Thermo Standart маркаларын көрсөтөт — алар белгиленди.',walls:'Тосмолор, каркастуу жана үч катмарлуу дубалдар үчүн төрт жеңил марканын баары ылайыктуу.'},
+      objPick:'Тандаңыз…',eObj:'Эмнени жылуулай турганыңызды тандаңыз — консультант марканы дароо тандап берет. Так билбесеңиз, «Башка / билбейм» дегенди тандаңыз.',
+      btnBy:['Арызды жөнөтүү','WhatsApp’ка жөнөтүү','Көчүрүп, Telegram’ды ачуу'],
+      noteBy:['Арыз даяр текст менен WhatsApp аркылуу кетет — ал жерден «Жөнөтүү» баскычын басыңыз, консультант сизге чалат.','Арыздын даяр тексти менен WhatsApp ачылат — «Жөнөтүү» баскычын басуу гана калат.','Арыздын тексти көчүрүлөт жана Telegram ачылат — текстти чатка чаптап, жөнөтүңүз.'],
       objOpts:['Шыбалуучу фасад','Желдетилүүчү фасад','Жалпак чатыр','Пол','Мансарда / жантайма чатыр','Тосмолор / каркастуу дубалдар','Дүкөн үчүн / дүң сатып алуу','Башка / билбейм'],
-      howOpts:['Мага чалыңыз','WhatsApp’ка жазыңыз','Telegram’га жазыңыз'],
+      howOpts:['Мага кайра чалыңыз (арыз WhatsApp аркылуу)','WhatsApp’ка жазыңыз','Telegram’га жазыңыз'],
       waLead:'THERMO PLUS жылуулоочусун эсептөөгө арыз',waName:'Аты',waPhone:'Телефон',waObj:'Эмнени жылуулайм',waQty:'Көлөмү',waCo:'Компания',waHow:'Кантип байланышуу',
       bizMsg:'Саламатсызбы! THERMO PLUS жылуулоочусуна дүң / дилердик шарттар кызыктырат.',
       eName:'Консультант сизге кантип кайрыларын билиши үчүн атыңызды жазыңыз.',ePhone:'Номерди толук жазыңыз, мисалы +996 555 123 456.',
@@ -753,10 +822,12 @@ const L = {
 
 /* ===== Кыргызские тексты (переведено, рекомендуем проверить носителю языка) ===== */
 const KY = {
-  skip:'Мазмунга өтүү',company:'[КОМПАНИЯНЫН АТАЛЫШЫ]',
+  skip:'Мазмунга өтүү',company:'АКФА БИЛД ЛТД',homeLbl:'THERMO PLUS — башкы бетке',
+  docTitle:'THERMO PLUS базальт жылуулоочусу — Кыргызстандагы расмий дилер',
+  docDesc:'Фасад, вент-фасад, чатыр жана пол үчүн THERMO PLUS базальт пахтасы. Кыргызстандагы расмий дилер: Оштогу кампа, 50 пачкадан баштап Ош боюнча акысыз жеткирүү, дилердик жана дүң баалар.',
   menuLbl:'Меню',navLbl:'Барактын бөлүмдөрү',langLbl:'Тил',tabsLbl:'Категория',mbarLbl:'Байланышуу',
   nav1:'Материал',nav2:'Колдонулушу',nav3:'Каталог',nav4:'Дүң',nav5:'Суроолор',navCta:'Байланышуу',
-  heroBadge:'Кыргызстандагы расмий дилер · Оштогу кампа',
+  heroBadge:'Кыргызстандагы THERMO PLUS расмий дилери',
   heroTitle:'Фасад, чатыр жана пол үчүн <em>THERMO PLUS</em> базальт жылуулоочусу',
   heroLead:'Үйлөрдү, коммерциялык жана өнөр жай объекттерин жылуулук жана үн изоляциялоо үчүн таш пахтасынан жасалган күйбөгөн плиталар. Конструкцияңызга ылайык марканы тандап, көлөмүн эсептеп беребиз.',
   heroCta1:'Эсеп жана баа алуу',heroCta2:'Марка тандоо',
@@ -781,8 +852,8 @@ const KY = {
   ar5t:'Мансарда, чердак, жантайма чатыр',ar5d:'Стропилалардын ортосунда жана астында жылуулоо, чердак жабуулары. Мансарданы жыл бою колдонсо болот, чатырда муз аз пайда болот.',ar5m:'Мансарда үчүн маркалар →',
   ar6t:'Тосмолор жана каркастуу дубалдар',ar6d:'Тосмолорду, жабууларды, сайдинг астындагы каркастуу дубалдарды жана кудук кыналышын жүктөлбөгөн жылуулук жана үн изоляциялоо.',ar6m:'Дубалдар жана тосмолор үчүн маркалар →',
   c_title:'THERMO PLUS 19 маркасы',
-  c_lead:'Бардык плиталар — 1200 × 600 мм, калыңдыгы 50–100 мм, күйүү классы НГ. Тыгыздыгы жана бекемдиги боюнча айырмаланат — тосмолор үчүн жеңил плиталардан баштап чатыр жана жүктөлгөн полдор үчүн катуу плиталарга чейин.',
-  legend:'<span><b>Тыгыздык</b>, кг/м³ — плитанын салмагы</span><span><b>λ10</b>, Вт/м·К — жылуулук өткөрүмдүүлүк: канчалык аз болсо, ошончолук жылуу</span><span><b>Кысылуу</b>, кПа — бекемдик: канчалык көп болсо, плита ошончолук чоң жүктү көтөрөт</span>',
+  c_lead:'Бардык плиталар — 1200 × 600 мм, калыңдыгы 50–150 мм, күйүү классы НГ. Тыгыздыгы жана бекемдиги боюнча айырмаланат — тосмолор үчүн жеңил плиталардан баштап чатыр жана жүктөлгөн полдор үчүн катуу плиталарга чейин.',
+  legend:'<span><b>Тыгыздык</b>, кг/м³ — плитанын салмагы</span><span><b>λ10</b>, Вт/м·К — жылуулук өткөрүмдүүлүк: канчалык аз болсо, ошончолук жылуу</span><span><b>Кысылуу</b>, кПа — бекемдик: канчалык көп болсо, плита ошончолук чоң жүктү көтөрөт</span><span><i class="edge-sw lo" aria-hidden="true"></i><i class="edge-sw hi" aria-hidden="true"></i>Маркадагы тилке — плитанын кесилиши: була канчалык жыш болсо, тыгыздык ошончолук жогору</span>',
   c_note:'Техникалык мүнөздөмөлөр өндүрүүчүнүн (thermoplus.uz) маалыматы боюнча берилди. Белгилүү бир марканын жана калыңдыктын бар-жогун консультанттан тактаңыз.',
   w_title:'Эмне үчүн бизден алышат',w_lead:'Биз — Кыргызстандагы THERMO PLUS расмий дилерибиз. Сиз заводдун оригиналдуу продукциясын ортомчуларсыз аласыз.',
   w1t:'Расмий дилер',w1d:'Өндүрүүчү завод менен түз иштейбиз — THERMO PLUS оригиналдуу продукциясы.',
@@ -809,15 +880,18 @@ const KY = {
   k_title:'Эсеп жана баа алыңыз',
   k_lead:'Ыңгайлуу жол менен байланышыңыз же арыз калтырыңыз — консультант марканы тандап, көлөмүн эсептеп, кампадагы бар-жогун айтып берет.',
   ch1:'Чалуу',ch2:'жазуу',
-  addrLbl:'Кампа:',addr:'Ош ш., [КАМПАНЫН ДАРЕГИ]',hours:'[ИШ УБАКТЫСЫ]',delivLine:'Ош шаары боюнча 50 пачкадан баштап акысыз жеткирүү',
-  fm_title:'Эсептөөгө арыз',fm_name:'Атыңыз',fm_phone:'Телефон',fm_obj:'Эмнени жылуулайсыз',fm_qty:'Көлөмү',fm_qtyHint:'— м² же пачка, билсеңиз',fm_co:'Компания',fm_opt:'— болсо',fm_how:'Сиз менен кантип байланышуу керек',
+  addrLbl:'Кампа:',addr:'Ош ш., Касымбеков көчөсү, 41',hours:'Күн сайын 9:00–17:00, жума — дем алыш күн',delivLine:'Ош шаары боюнча 50 пачкадан баштап акысыз жеткирүү',
+  fm_title:'Эсептөөгө арыз',fm_name:'Атыңыз',fm_phone:'Телефон',fm_obj:'Эмнени жылуулайсыз',fm_qty:'Көлөмү',fm_qtyHint:'— м² же пачка',fm_co:'Компания',fm_opt:'— болсо',fm_how:'Сиз менен кантип байланышуу керек',
   fm_btn:'Арызды жөнөтүү',fm_note:'Арыз даяр текст менен WhatsApp’та ачылат — «Жөнөтүү» баскычын басуу гана калат. Консультант сиз тандаган жол менен байланышат.',
   mb1:'Чалуу',
   ftDealer:'Кыргызстандагы THERMO PLUS расмий дилери',ftSrc:'Продукциянын мүнөздөмөлөрү өндүрүүчүнүн маалыматы боюнча:'
 };
 
-let lang = 'ru', cat = 'all';
+let lang = 'ru', use = null, markFit = false;
+/* на телефоне каталог открывается на одной категории — 19 карточек подряд это около 11 экранов */
+let cat = matchMedia('(max-width:760px)').matches ? 'facade' : 'all';
 const RU = {}, RU_ARIA = {};
+const RU_DOC = {title: document.title, desc: document.querySelector('meta[name=description]').content};
 document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in RU)) RU[k] = el.innerHTML; });
 document.querySelectorAll('[data-i18n-aria]').forEach(el => { RU_ARIA[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
 
@@ -830,14 +904,40 @@ function renderTabs(){
   const counts = P.reduce((a,p)=>(a[p.cat]=(a[p.cat]||0)+1,a),{});
   document.getElementById('tabs').innerHTML = ['all',...ORDER].map(k =>
     `<button type="button" class="tab" data-cat="${k}" aria-pressed="${k===cat}">${CATS[lang][k]}<small>${k==='all'?P.length:counts[k]}</small></button>`).join('');
-  document.getElementById('catDesc').textContent = DESC[lang][cat];
+  document.getElementById('catDesc').textContent = use ? L[lang].useDesc[use] : DESC[lang][cat];
+}
+/* «Чем отличаются»: цифры производителя без оценок «лучше/хуже» + для чего марка предназначена */
+function compareTable(list){
+  const t = L[lang];
+  const cols = [
+    {h:t.cmpDens, v:p => p.d.split(' ')[0]},
+    {h:t.cmpLam,  v:p => p.l[0]},
+    {h:t.cmpComp, v:p => p.c},
+    {h:t.cmpLoad, v:p => p.n}
+  ].filter(c => list.some(p => c.v(p) != null));
+  const span = cols.length + 1;
+  return `<div class="cmp">
+    <h3 class="cmp-h">${t.cmpTitle}</h3>
+    <div class="cmp-scroll"><table>
+      <thead><tr><th scope="col">${t.cmpMark}</th>${cols.map(c=>`<th scope="col">${c.h}</th>`).join('')}</tr></thead>
+      ${list.map(p => `<tbody>
+        <tr><th scope="row">${p.id}</th>${cols.map(c => `<td>${c.v(p) ?? '—'}</td>`).join('')}</tr>
+        <tr class="cmp-use"><td colspan="${span}">${p[lang][0]}</td></tr>
+      </tbody>`).join('')}
+    </table></div>
+  </div>`;
 }
 function row(label, val){ return val==null ? '' : `<tr><td>${label}</td><td>${val}</td></tr>`; }
 function card(p, h){
   const t = L[lang];
-  return `<article class="card">
+  const dn = parseInt(p.d, 10);                       // 30…190 кг/м³
+  const gap = (14 - (dn - 30) / 160 * 11).toFixed(1);  // реже волокна → легче плита
+  const ang = -20 + (p.id.length % 5) * 3;             // небольшой разброс, чтобы срезы не были одинаковыми
+  const fit = markFit && p.fit && p.fit.includes(use);
+  return `<article class="card${fit ? ' fit' : ''}">
+    <i class="card-edge" aria-hidden="true" style="--gap:${gap}px;--ang:${ang}deg"></i>
     <div class="card-top">
-      <div class="cat">${CATS[lang][p.cat]}</div>
+      <div class="cat">${fit ? `<svg aria-hidden="true"><use href="#i-check"/></svg>${t.fitTag[use]}` : CATS[lang][p.cat]}</div>
       <${h}>${p.id}</${h}>
       <p class="app">${p[lang][0]}</p>
     </div>
@@ -848,11 +948,11 @@ function card(p, h){
     </div>
     <details>
       <summary>${t.more}</summary>
-      <ul>${p[lang].map(x=>`<li>${x}</li>`).join('')}</ul>
+      ${p[lang].length > 1 ? `<ul>${p[lang].slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>` : ''}
       <table class="spec">
         ${row(t.s_dens,p.d)}${row(t.s_l10,p.l[0])}${row(t.s_l25,p.l25)}${row(t.s_lD,p.l[1])}${row(t.s_lA,p.l[2])}${row(t.s_lB,p.l[3])}
         ${row(t.s_c,p.c)}${row(t.s_t,p.t)}${row(t.s_n,p.n)}${row(t.s_w,p.w)}
-        ${row(t.s_fire,'НГ')}${row(t.s_size,'1200 × 600')}${row(t.s_th,'50–100')}
+        ${row(t.s_fire,'НГ')}${row(t.s_size,'1200 × 600')}${row(t.s_th,'50–150')}
       </table>
     </details>
     <div class="card-cta">
@@ -871,16 +971,32 @@ function renderCards(){
         <div class="cards">${P.filter(p=>p.cat===k).map(p=>card(p,'h4')).join('')}</div>
       </div>`).join('');
   } else {
-    box.innerHTML = `<div class="cards">${P.filter(p=>p.cat===cat).map(p=>card(p,'h3')).join('')}</div>`;
+    const list = P.filter(p=>p.cat===cat);
+    // галочка нужна, только если подходит не каждая марка — иначе она ничего не различает
+    markFit = !!use && !list.every(p => p.fit && p.fit.includes(use));
+    const chip = use ? `<button type="button" class="chip" id="useChip" aria-label="${L[lang].useClear}">${L[lang].useChip[use]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : '';
+    box.innerHTML = chip + (list.length > 1 ? compareTable(list) : '') + `<div class="cards">${list.map(p=>card(p,'h3')).join('')}</div>`;
+    if (use) document.getElementById('useChip').addEventListener('click', () => {
+      setCat(cat); document.querySelector('.tab[aria-pressed="true"]').focus();
+    });
   }
 }
 function renderSelects(){
   const o = document.getElementById('objSelect'), h = document.getElementById('howSelect');
   const oi = o.selectedIndex, hi = h.selectedIndex;
-  o.innerHTML = L[lang].objOpts.map(x=>`<option>${x}</option>`).join('');
+  o.innerHTML = `<option value="">${L[lang].objPick}</option>` + L[lang].objOpts.map(x=>`<option>${x}</option>`).join('');
   h.innerHTML = L[lang].howOpts.map(x=>`<option>${x}</option>`).join('');
   if (oi > 0) o.selectedIndex = oi; if (hi > 0) h.selectedIndex = hi;
+  updateChannel();
 }
+/* кнопка и подсказка формы следуют за выбранным способом связи */
+function updateChannel(){
+  const i = document.getElementById('howSelect').selectedIndex, t = L[lang], btn = document.getElementById('formBtn');
+  btn.querySelector('span').textContent = t.btnBy[i];
+  btn.querySelector('use').setAttribute('href', i === 2 ? '#i-tg' : '#i-wa');
+  document.getElementById('formNote').textContent = t.noteBy[i];
+}
+document.getElementById('howSelect').addEventListener('change', updateChannel);
 function setLang(l){
   lang = l;
   document.documentElement.lang = l==='ky' ? 'ky' : 'ru';
@@ -892,16 +1008,18 @@ function setLang(l){
     const k = el.dataset.i18nAria; const v = l==='ky' ? KY[k] : RU_ARIA[k];
     if (v != null) el.setAttribute('aria-label', v);
   });
+  document.title = l==='ky' ? KY.docTitle : RU_DOC.title;
+  document.querySelector('meta[name=description]').content = l==='ky' ? KY.docDesc : RU_DOC.desc;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===l)));
   renderTabs(); renderCards(); renderSelects(); applyContacts(); clearErrors();
   try { localStorage.setItem('lang', l); } catch(e){}
 }
-function setCat(c){ cat = c; renderTabs(); renderCards(); }
+function setCat(c, u){ cat = c; use = u || null; renderTabs(); renderCards(); }
 
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('.tab'); if (b) setCat(b.dataset.cat);
 });
-document.querySelectorAll('.area a[data-cat]').forEach(a => a.addEventListener('click', () => setCat(a.dataset.cat)));
+document.querySelectorAll('.area a[data-cat]').forEach(a => a.addEventListener('click', () => setCat(a.dataset.cat, a.dataset.use)));
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
 /* мобильное меню */
@@ -923,6 +1041,7 @@ function fieldError(input, msg){
 function clearErrors(){ form.querySelectorAll('[aria-describedby]').forEach(i => fieldError(i, '')); }
 F.name.addEventListener('input', () => fieldError(F.name, ''));
 F.phone.addEventListener('input', () => fieldError(F.phone, ''));
+F.obj.addEventListener('change', () => fieldError(F.obj, ''));
 
 function openOrFallback(url){
   window.open(url, '_blank');
@@ -934,6 +1053,7 @@ form.addEventListener('submit', async e => {
   let bad = null;
   if (!name) { fieldError(F.name, t.eName); bad = bad || F.name; }
   if (digits.length < 9 || digits.length > 15 || /^996$/.test(digits)) { fieldError(F.phone, t.ePhone); bad = bad || F.phone; }
+  if (!F.obj.value) { fieldError(F.obj, t.eObj); bad = bad || F.obj; }
   if (bad) { bad.focus(); return; }
 
   const how = F.how.selectedIndex; // 0 звонок, 1 WhatsApp, 2 Telegram
